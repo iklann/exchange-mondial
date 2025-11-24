@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Exchange Mondial - Global Currency Exchange Platform</title>
+  <style>
+    /* Reset & base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #f7f9fc);
+      color: #183152;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    a {
+      text-decoration: none;
+      color: #3a70ff;
+      transition: color 0.3s ease;
+    }
+    a:hover, a:focus {
+      color: #2854d6;
+      outline: none;
+    }
+
+    /* Header / Navbar */
+    header {
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(58, 112, 255, 0.15);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: #2854d6;
+      user-select: none;
+      letter-spacing: 1.4px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    nav ul li a {
+      padding: 0.375rem 0.75rem;
+      border-radius: 6px;
+      display: block;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    nav ul li a:hover,
+    nav ul li a:focus {
+      background-color: #c3d4fc;
+      color: #183152;
+    }
+
+    /* Main Section */
+    main {
+      flex: 1 0 auto;
+      padding: 3rem 1rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .intro-text {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding: 0 1rem;
+    }
+    .intro-text h1 {
+      font-size: 2.75rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: #183152;
+    }
+    .intro-text p {
+      font-size: 1.25rem;
+      color: #4a5e7a;
+      margin-top: 0;
+      font-weight: 500;
+    }
+
+    /* Conversion Calculator */
+    .converter {
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 14px 30px rgba(58, 112, 255, 0.12);
+      padding: 2.5rem 2rem;
+      max-width: 520px;
+      margin: 0 auto 3rem auto;
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      transition: box-shadow 0.3s ease;
+    }
+    .converter:hover {
+      box-shadow: 0 18px 40px rgba(58, 112, 255, 0.18);
+    }
+    .converter label {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #2a3e5c;
+    }
+    .converter input[type="number"], 
+    .converter select {
+      padding: 0.65rem 0.75rem;
+      border-radius: 8px;
+      border: 1.8px solid #d2dce9;
+      font-size: 1rem;
+      color: #183152;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      width: 100%;
+      outline-offset: 3px;
+      outline-color: #aac3ff;
+      user-select: text;
+    }
+    .converter input[type="number"]:focus, 
+    .converter select:focus {
+      border-color: #3a70ff;
+      box-shadow: 0 0 12px #3a70ffaa;
+    }
+    .converter .full-width {
+      grid-column: 1 / -1;
+      justify-self: center;
+    }
+    .converter button {
+      background-color: #3a70ff;
+      color: white;
+      border: none;
+      font-weight: 700;
+      padding: 0.85rem 1.5rem;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      transition: background-color 0.35s ease, transform 0.25s ease;
+      width: 100%;
+      max-width: 200px;
+      justify-self: center;
+      user-select: none;
+    }
+    .converter button:hover,
+    .converter button:focus {
+      background-color: #2854d6;
+      transform: scale(1.07);
+      outline: none;
+    }
+    .converter .result {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: #162c57;
+      min-height: 2.6em;
+      padding-top: 0.3rem;
+      user-select: none;
+      transition: color 0.4s ease;
+    }
+
+    /* Exchange Rates Section */
+    .exchange-rates {
+      max-width: 900px;
+      margin: 0 auto 3.5rem auto;
+      padding: 0 1rem;
+    }
+    .exchange-rates h2 {
+      text-align: center;
+      font-weight: 700;
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+      color: #2854d6;
+    }
+    .rates-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.75rem;
+    }
+    .rate-card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(58, 112, 255, 0.12);
+      padding: 1.75rem;
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: #2b447f;
+      transition: box-shadow 0.3s ease;
+      user-select: none;
+      border: 1px solid transparent;
+    }
+    .rate-card:hover {
+      box-shadow: 0 14px 35px rgba(58, 112, 255, 0.22);
+      border-color: #3a70ff;
+    }
+
+    /* Footer */
+    footer {
+      background: #183152;
+      color: #b0c4de;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      user-select: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .social-icons {
+      display: flex;
+      gap: 1rem;
+    }
+    .social-icons a {
+      color: #b0c4de;
+      font-size: 1.3rem;
+      transition: color 0.3s ease;
+    }
+    .social-icons a:hover,
+    .social-icons a:focus {
+      color: #3a70ff;
+      outline: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .converter {
+        grid-template-columns: 1fr;
+      }
+      .converter button {
+        max-width: 100%;
+      }
+      nav ul {
+        gap: 1.2rem;
+      }
+      .intro-text h1 {
+        font-size: 2rem;
+      }
+      .intro-text p {
+        font-size: 1rem;
+      }
+      .exchange-rates h2 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">Exchange Mondial</div>
+  <nav>
+    <ul>
+      <li><a href="#home" aria-label="Home">Home</a></li>
+      <li><a href="#rates" aria-label="Exchange Rates">Rates</a></li>
+      <li><a href="#calculator" aria-label="Currency Calculator">Calculator</a></li>
+      <li><a href="#contact" aria-label="Contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="home">
+  <section class="intro-text" aria-label="Introduction">
+    <h1>Exchange currencies worldwide instantly</h1>
+    <p>Convert your money from MAD, EUR, USD, and more with real-time rates</p>
+  </section>
+
+  <section class="converter" aria-label="Currency conversion calculator" role="region" aria-live="polite" id="calculator">
+    <label for="amount">Amount</label>
+    <input type="number" id="amount" placeholder="Enter amount" min="0" step="any" value="150" />
+
+    <label for="from-currency">From</label>
+    <select id="from-currency" aria-label="From currency">
+      <option value="MAD">MAD</option>
+      <option value="EUR">EUR</option>
+      <option value="USD">USD</option>
+    </select>
+
+    <label for="to-currency">To</label>
+    <select id="to-currency" aria-label="To currency">
+      <option value="EUR">EUR</option>
+      <option value="MAD">MAD</option>
+      <option value="USD">USD</option>
+    </select>
+
+    <button class="full-width" aria-label="Convert currencies" id="convert-btn">Convert</button>
+
+    <div class="result" aria-live="polite" aria-atomic="true" id="conversion-result">150 MAD = 15 EUR</div>
+  </section>
+</main>
+
+<section id="rates" class="exchange-rates" aria-label="Popular exchange rates">
+  <h2>Popular Exchange Rates</h2>
+  <div class="rates-cards" role="list">
+    <div class="rate-card" role="listitem">MAD → EUR: 0.10</div>
+    <div class="rate-card" role="listitem">MAD → USD: 0.11</div>
+    <div class="rate-card" role="listitem">EUR → USD: 1.10</div>
+  </div>
+</section>
+
+<footer id="contact" aria-label="Site footer">
+  © 2025 Exchange Mondial. All rights reserved.
+  <div class="social-icons" aria-label="Social media links">
+    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">&#x1F426;</a> <!-- Bird icon for Facebook -->
+    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">&#x1F426;</a> <!-- Bird icon for Twitter -->
+    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">&#x1F4F7;</a> <!-- Camera icon for Instagram -->
+  </div>
+</footer>
+
+<script>
+  // Exchange rates fixed for example purposes
+  const rates = {
+    "MAD->EUR": 0.10,
+    "MAD->USD": 0.11,
+    "EUR->MAD": 10.0,
+    "EUR->USD": 1.10,
+    "USD->MAD": 9.0,
+    "USD->EUR": 0.90
+  };
+
+  function convertCurrency(amount, from, to) {
+    if (from === to) return amount;
+    const key = from + "->" + to;
+    const rate = rates[key];
+    if (!rate) return null;
+    return amount * rate;
+  }
+
+  const amountInput = document.getElementById('amount');
+  const fromSelect = document.getElementById('from-currency');
+  const toSelect = document.getElementById('to-currency');
+  const resultDiv = document.getElementById('conversion-result');
+  const convertButton = document.getElementById('convert-btn');
+
+  function performConversion() {
+    const amount = parseFloat(amountInput.value);
+    const from = fromSelect.value;
+    const to = toSelect.value;
+
+    if (isNaN(amount) || amount < 0) {
+      resultDiv.textContent = "Please enter a valid amount.";
+      resultDiv.style.color = "#d9534f";  // red color error
+      return;
+    }
+
+    if (from === to) {
+      resultDiv.textContent = `${amount} ${from} = ${amount} ${to}`;
+      resultDiv.style.color = "#162c57";
+      return;
+    }
+
+    const converted = convertCurrency(amount, from, to);
+    if (converted === null) {
+      resultDiv.textContent = `Conversion rate for ${from} to ${to} not available.`;
+      resultDiv.style.color = "#d9534f";
+    } else {
+      // Round to 2 decimal places
+      const rounded = Math.round(converted * 100) / 100;
+      resultDiv.textContent = `${amount} ${from} = ${rounded} ${to}`;
+      resultDiv.style.color = "#162c57";
+    }
+  }
+
+  convertButton.addEventListener('click', performConversion);
+
+  // Optionally perform conversion on Enter key in amount input
+  amountInput.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      performConversion();
+    }
+  });
+</script>
+
+
+</body>
+</html>
